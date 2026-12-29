@@ -23,6 +23,8 @@ test.describe('Beneficiaries (UI)', { tag: ['@ui', '@beneficiaries'] }, () => {
     await ui.customer(c);
     await pages.beneficiaries.open();
     await pages.beneficiaries.add(b);
+    await pages.beneficiaries.toast.expectSuccess('Beneficiary added');
+    await expect(pages.page.getByTestId('ben-name')).toHaveValue('');
     await pages.beneficiaries.add(b);
     await pages.beneficiaries.expectError('already exists');
     await pages.beneficiaries.add({ ...externalBeneficiary(), ifsc: 'bad' });

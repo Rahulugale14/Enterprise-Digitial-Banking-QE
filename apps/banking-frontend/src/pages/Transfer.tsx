@@ -7,6 +7,15 @@ import type { Beneficiary } from './Beneficiaries';
 interface Result { reference: string; status: string; amount: number; mode: string }
 type Mode = 'INTERNAL' | 'IMPS' | 'NEFT' | 'RTGS';
 
+const createIdempotencyKey = () => {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6]! & 0x0f) | 0x40;
+  bytes[8] = (bytes[8]! & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+};
+
 export function TransferPage() {
   const [accounts, setAccounts] = useState<Account[] | null>(null);
   const [bens, setBens] = useState<Beneficiary[]>([]);
@@ -32,7 +41,7 @@ export function TransferPage() {
     e.preventDefault(); setError(null);
     if (!src || !ben) { setError('Select a source account and an active beneficiary'); return; }
     if (minor === null || minor <= 0) { setError('Enter a valid amount, for example 1500.50'); return; }
-    idemKey.current = crypto.randomUUID(); // one key per review => double-click on Confirm cannot double-debit
+    idemKey.current = createIdempotencyKey(); // one key per review => double-click on Confirm cannot double-debit
     setReview(true);
   };
   const confirm = async () => {
