@@ -27,7 +27,7 @@ export default defineConfig({
     ['./reporting/BankingReporter.ts'],
   ],
   use: {
-    headless: false,
+    headless: isCI,
     baseURL: config.baseUrl,
     actionTimeout: config.timeouts.action,
     trace: isCI ? 'on-first-retry' : 'retain-on-failure',

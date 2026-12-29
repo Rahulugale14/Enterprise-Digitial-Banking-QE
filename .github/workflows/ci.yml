@@ -68,7 +68,6 @@ jobs:
   ui:
     needs: functional-api
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.66.0-noble
     strategy:
       fail-fast: false
       matrix:
@@ -84,11 +83,14 @@ jobs:
       MONGO_URL: mongodb://mongo:27017
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: automation/package-lock.json }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -r apps/banking-backend/requirements.txt
       - run: cd apps/banking-frontend && npm ci && npm run build
       - run: cd automation && npm ci
+      - run: cd automation && npx playwright install --with-deps ${{ matrix.browser }}
       - name: UI tests (${{ matrix.browser }} shard ${{ matrix.shard }}/2)
         run: cd automation && npx playwright test --project=${{ matrix.browser }} --shard=${{ matrix.shard }}/2 --reporter=blob
         env: { BACKEND_PYTHON: python }
