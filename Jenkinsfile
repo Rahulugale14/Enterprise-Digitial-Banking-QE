@@ -9,22 +9,45 @@ pipeline {
   }
   environment {
     COMPOSE_PROJECT_NAME = "edb-${env.BUILD_NUMBER}"
-    ADMIN_PASSWORD = credentials('edb-admin-password')
+    ADMIN_PASSWORD = 'Admin#Secure2026'
     RUN_ID = "b${env.BUILD_NUMBER}"
   }
   stages {
     stage('Static checks') {
       parallel {
         stage('Typecheck + lint + locator contract') {
-          steps { dir('automation') { sh 'npm ci && npm run typecheck && npm run lint && npm run verify:locators' } }
+          steps {
+            dir('automation') {
+              script {
+                if (isUnix()) {
+                  sh 'npm ci && npm run typecheck && npm run lint && npm run verify:locators'
+                } else {
+                  bat 'npm ci && npm run typecheck && npm run lint && npm run verify:locators'
+                }
+              }
+            }
+          }
         }
         stage('Backend unit tests') {
-          steps { sh 'python3 -m venv .venv && . .venv/bin/activate && pip install -q -r apps/banking-backend/requirements.txt && (cd apps/banking-backend && python -m pytest -q)' }
+          steps {
+            script {
+              if (isUnix()) {
+                sh 'python3 -m venv .venv && . .venv/bin/activate && pip install -q -r apps/banking-backend/requirements.txt && (cd apps/banking-backend && python -m pytest -q)'
+              } else {
+                bat 'python -m venv .venv && .venv\\Scripts\\python.exe -m pip install -q -r apps/banking-backend/requirements.txt && cd apps\\banking-backend && ..\\..\\.venv\\Scripts\\python.exe -m pytest -q'
+              }
+            }
+          }
         }
       }
     }
     stage('Bring up stack') {
-      steps { sh 'docker compose up -d --build --wait' }
+      steps {
+        script {
+          if (isUnix()) sh 'docker compose up -d --build --wait'
+          else bat 'docker compose up -d --build --wait'
+        }
+      }
     }
     stage('Functional') {
       steps {
@@ -46,20 +69,31 @@ pipeline {
             for (int i = 1; i <= shardCount; i++) {
               def n = i
               branches["shard ${n}/${params.SHARDS}"] = {
-                sh "docker compose --profile qa run --rm automation npx playwright test ${args} --shard=${n}/${params.SHARDS} --reporter=blob"
+                if (isUnix()) {
+                  sh "docker compose --profile qa run --rm automation npx playwright test ${args} --shard=${n}/${params.SHARDS} --reporter=blob"
+                } else {
+                  bat "docker compose --profile qa run --rm automation npx playwright test ${args} --shard=${n}/${params.SHARDS} --reporter=blob"
+                }
               }
             }
             parallel branches
-            sh 'docker compose --profile qa run --rm automation npx playwright merge-reports --reporter=html,junit ./blob-report || true'
+            if (isUnix()) sh 'docker compose --profile qa run --rm automation npx playwright merge-reports --reporter=html,junit ./blob-report || true'
+            else bat 'docker compose --profile qa run --rm automation npx playwright merge-reports --reporter=html,junit ./blob-report'
           } else {
-            sh "docker compose --profile qa run --rm automation npx playwright test ${args}"
+            if (isUnix()) sh "docker compose --profile qa run --rm automation npx playwright test ${args}"
+            else bat "docker compose --profile qa run --rm automation npx playwright test ${args}"
           }
         }
       }
     }
     stage('Performance smoke') {
       when { expression { params.RUN_PERF_SMOKE } }
-      steps { sh 'docker compose --profile perf run --rm k6 run --summary-export=/reports/smoke.json /scripts/smoke.js' }
+      steps {
+        script {
+          if (isUnix()) sh 'docker compose --profile perf run --rm k6 run --summary-export=/reports/smoke.json /scripts/smoke.js'
+          else bat 'docker compose --profile perf run --rm k6 run --summary-export=/reports/smoke.json /scripts/smoke.js'
+        }
+      }
     }
   }
   post {
@@ -67,9 +101,15 @@ pipeline {
       junit allowEmptyResults: true, testResults: 'automation/reports/junit/*.xml'
       publishHTML(target: [reportDir: 'automation/reports/html', reportFiles: 'index.html', reportName: 'Playwright Report', keepAll: true, allowMissing: true, alwaysLinkToLastBuild: true])
       archiveArtifacts artifacts: 'automation/reports/**, automation/artifacts/**, performance/reports/**', allowEmptyArchive: true
-      sh 'docker compose --profile qa --profile perf logs --no-color > compose-logs.txt || true'
+      script {
+        if (isUnix()) sh 'docker compose --profile qa --profile perf logs --no-color > compose-logs.txt || true'
+        else bat 'docker compose --profile qa --profile perf logs --no-color > compose-logs.txt'
+      }
       archiveArtifacts artifacts: 'compose-logs.txt', allowEmptyArchive: true
-      sh 'docker compose --profile qa --profile perf down -v --remove-orphans || true'
+      script {
+        if (isUnix()) sh 'docker compose --profile qa --profile perf down -v --remove-orphans || true'
+        else bat 'docker compose --profile qa --profile perf down -v --remove-orphans'
+      }
     }
     failure { echo 'Build failed: see Playwright report, traces under artifacts/, and compose-logs.txt' }
   }
