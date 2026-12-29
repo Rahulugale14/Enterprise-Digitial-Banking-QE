@@ -10,6 +10,7 @@ pipeline {
   environment {
     COMPOSE_PROJECT_NAME = "edb-${env.BUILD_NUMBER}"
     ADMIN_PASSWORD = 'Admin#Secure2026'
+    FRONTEND_PORT = '18080'
     RUN_ID = "b${env.BUILD_NUMBER}"
   }
   stages {
