@@ -78,9 +78,9 @@ jobs:
     env:
       CI: 'true'
       TEST_ENV: ci
-      MONGO_URL_BACKEND: mongodb://mongo:27017
+      MONGO_URL_BACKEND: mongodb://localhost:27017
       DB_DRIVER: mongo
-      MONGO_URL: mongodb://mongo:27017
+      MONGO_URL: mongodb://localhost:27017
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
