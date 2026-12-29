@@ -34,7 +34,7 @@ pipeline {
               if (isUnix()) {
                 sh 'python3 -m venv .venv && . .venv/bin/activate && pip install -q -r apps/banking-backend/requirements.txt && (cd apps/banking-backend && python -m pytest -q)'
               } else {
-                bat 'py -3 -m venv .venv && .venv\\Scripts\\python.exe -m pip install -q -r apps/banking-backend/requirements.txt && cd apps\\banking-backend && ..\\..\\.venv\\Scripts\\python.exe -m pytest -q'
+                bat '"C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m venv .venv && .venv\\Scripts\\python.exe -m pip install -q -r apps/banking-backend/requirements.txt && cd apps\\banking-backend && ..\\..\\.venv\\Scripts\\python.exe -m pytest -q'
               }
             }
           }
