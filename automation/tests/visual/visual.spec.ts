@@ -1,4 +1,5 @@
 import { test, expect } from '../../fixtures/ui.fixtures';
+import { aCustomer } from '../../data/factories/CustomerFactory';
 import { rupees } from '../../utils/money';
 
 // Baselines are generated on first run:  npx playwright test --project=visual --update-snapshots
@@ -17,7 +18,10 @@ test.describe('Visual regression', { tag: ['@visual'] }, () => {
   });
 
   test('dashboard with a known balance (dynamic fields masked)', async ({ pages, ui, setup, page }) => {
-    const c = await setup.customer({ balance: rupees(12_345.67) });
+    const c = await setup.customer({
+      balance: rupees(12_345.67),
+      profile: aCustomer().with({ email: 'visual-dashboard@qe.test' }).build(),
+    });
     await ui.customer(c);
     await pages.dashboard.open();
     await expect(page).toHaveScreenshot('dashboard.png', { fullPage: true, animations: 'disabled',
@@ -25,7 +29,10 @@ test.describe('Visual regression', { tag: ['@visual'] }, () => {
   });
 
   test('transfer form', async ({ pages, ui, setup, page }) => {
-    const c = await setup.customer({ balance: rupees(500) });
+    const c = await setup.customer({
+      balance: rupees(500),
+      profile: aCustomer().with({ email: 'visual-transfer@qe.test' }).build(),
+    });
     await ui.customer(c);
     await pages.transfer.open();
     await expect(page).toHaveScreenshot('transfer-empty.png', { animations: 'disabled', mask: [page.getByTestId('user-name'), page.getByTestId('transfer-source')] });

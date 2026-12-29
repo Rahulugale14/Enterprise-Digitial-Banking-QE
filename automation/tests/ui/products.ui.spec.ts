@@ -43,9 +43,9 @@ test.describe('Loans (UI)', { tag: ['@ui', '@loans'] }, () => {
     await expect(pages.page.getByTestId('loan-reasons')).toContainText('EMI_EXCEEDS_50_PERCENT_OF_INCOME');
   });
 
-  test('apply -> staff approves in the admin UI -> EMI payment reduces the outstanding amount @regression', async ({ pages, ui, setup, authFlow }) => {
+  test('apply -> staff approves in the admin UI -> EMI payment reduces the outstanding amount @regression', async ({ pages, setup, authFlow }) => {
     const c = await setup.customer({ balance: rupees(10_000) });
-    await ui.customer(c);
+    await authFlow.login(c.email, c.password, /\/$/);
     await pages.loans.open();
     await pages.loans.apply({ amount: '100000', tenure: '24', income: '200000' });
     await pages.loans.expectStatusOfFirst('PENDING_APPROVAL');

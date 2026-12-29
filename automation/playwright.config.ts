@@ -14,10 +14,10 @@ export default defineConfig({
   outputDir: './artifacts/test-results',
   timeout: config.timeouts.test,
   expect: { timeout: config.timeouts.expect },
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
-  workers: process.env['WORKERS'] ? Number(process.env['WORKERS']) : isCI ? 2 : undefined,
+  workers: 1,
   reporter: [
     ['list'],
     ['html', { outputFolder: 'reports/html', open: 'never' }],
@@ -27,6 +27,7 @@ export default defineConfig({
     ['./reporting/BankingReporter.ts'],
   ],
   use: {
+    headless: false,
     baseURL: config.baseUrl,
     actionTimeout: config.timeouts.action,
     trace: isCI ? 'on-first-retry' : 'retain-on-failure',

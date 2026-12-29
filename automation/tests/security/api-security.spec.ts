@@ -167,7 +167,8 @@ test.describe('Production safety: test-support is switchable off', { tag: ['@sec
   let proc: ChildProcess | undefined;
   const port = 8011;
   test.beforeAll(async () => {
-    proc = spawn(process.env['BACKEND_PYTHON'] ?? 'python3', ['-m', 'uvicorn', 'app.main:app', '--port', String(port)], {
+    const python = process.env['BACKEND_PYTHON'] ?? (process.platform === 'win32' ? 'python' : 'python3');
+    proc = spawn(python, ['-m', 'uvicorn', 'app.main:app', '--port', String(port)], {
       cwd: '../apps/banking-backend', env: { ...process.env, ENABLE_TEST_SUPPORT: 'false', MONGO_URL: 'mock://' }, stdio: 'ignore' });
     for (let i = 0; i < 50; i++) { try { if ((await fetch(`http://localhost:${port}/api/v1/health`)).ok) return; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 200)); }
     throw new Error('hardened server did not start');
