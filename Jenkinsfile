@@ -33,9 +33,9 @@ pipeline {
           steps {
             script {
               if (isUnix()) {
-                sh 'python3 -m venv .venv && . .venv/bin/activate && pip install -q -r apps/banking-backend/requirements.txt && (cd apps/banking-backend && python -m pytest -q)'
+                sh 'python3 -m venv .venv && . .venv/bin/activate && pip install -q -r apps/banking-backend/requirements.txt && mkdir -p automation/reports && (cd apps/banking-backend && python -m pytest -q --junitxml=../../automation/reports/backend-junit.xml)'
               } else {
-                bat '"C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m venv .venv && .venv\\Scripts\\python.exe -m pip install -q -r apps/banking-backend/requirements.txt && cd apps\\banking-backend && ..\\..\\.venv\\Scripts\\python.exe -m pytest -q'
+                bat 'if not exist automation\\reports mkdir automation\\reports && "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python311\\python.exe" -m venv .venv && .venv\\Scripts\\python.exe -m pip install -q -r apps/banking-backend/requirements.txt && cd apps\\banking-backend && ..\\..\\.venv\\Scripts\\python.exe -m pytest -q --junitxml=..\\..\\automation\\reports\\backend-junit.xml'
               }
             }
           }
@@ -99,7 +99,7 @@ pipeline {
   }
   post {
     always {
-      junit allowEmptyResults: true, testResults: 'automation/reports/junit/*.xml'
+      junit allowEmptyResults: true, testResults: 'automation/reports/**/*.xml'
       archiveArtifacts artifacts: 'automation/reports/**, automation/artifacts/**, performance/reports/**', allowEmptyArchive: true
       script {
         if (isUnix()) sh 'docker compose --profile qa --profile perf logs --no-color > compose-logs.txt || true'
