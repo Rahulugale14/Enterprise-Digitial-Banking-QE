@@ -40,9 +40,10 @@ pipeline {
             full: ''
           ]
           def args = projects[params.SUITE] ?: ''
-          if (params.SUITE == 'ui' && params.SHARDS as Integer > 1) {
+          def shardCount = params.SHARDS as Integer
+          if (params.SUITE == 'ui' && shardCount > 1) {
             def branches = [:]
-            for (int i = 1; i <= params.SHARDS as Integer; i++) {
+            for (int i = 1; i <= shardCount; i++) {
               def n = i
               branches["shard ${n}/${params.SHARDS}"] = {
                 sh "docker compose --profile qa run --rm automation npx playwright test ${args} --shard=${n}/${params.SHARDS} --reporter=blob"
