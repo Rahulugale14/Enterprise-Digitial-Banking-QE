@@ -34,7 +34,7 @@ pipeline {
               if (isUnix()) {
                 sh 'python3 -m venv .venv && . .venv/bin/activate && pip install -q -r apps/banking-backend/requirements.txt && (cd apps/banking-backend && python -m pytest -q)'
               } else {
-                bat 'python -m venv .venv && .venv\\Scripts\\python.exe -m pip install -q -r apps/banking-backend/requirements.txt && cd apps\\banking-backend && ..\\..\\.venv\\Scripts\\python.exe -m pytest -q'
+                bat 'py -3 -m venv .venv && .venv\\Scripts\\python.exe -m pip install -q -r apps/banking-backend/requirements.txt && cd apps\\banking-backend && ..\\..\\.venv\\Scripts\\python.exe -m pytest -q'
               }
             }
           }
@@ -99,7 +99,6 @@ pipeline {
   post {
     always {
       junit allowEmptyResults: true, testResults: 'automation/reports/junit/*.xml'
-      publishHTML(target: [reportDir: 'automation/reports/html', reportFiles: 'index.html', reportName: 'Playwright Report', keepAll: true, allowMissing: true, alwaysLinkToLastBuild: true])
       archiveArtifacts artifacts: 'automation/reports/**, automation/artifacts/**, performance/reports/**', allowEmptyArchive: true
       script {
         if (isUnix()) sh 'docker compose --profile qa --profile perf logs --no-color > compose-logs.txt || true'
