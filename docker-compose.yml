@@ -1,0 +1,73 @@
+# Local/CI stack.  docker compose up -d --build              -> mongo + backend + frontend
+#                  docker compose --profile qa run --rm automation   -> run the Playwright suite in a container
+#                  docker compose --profile reference up postgres    -> reference PostgreSQL schema (see database/postgres-reference)
+#                  docker compose --profile perf run --rm k6 run /scripts/smoke.js
+name: edb
+services:
+  mongo:
+    image: mongo:7.0
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes: [mongo-data:/data/db]
+    networks: [edb]
+
+  backend:
+    build: { context: ., dockerfile: docker/backend.Dockerfile }
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      MONGO_DB: enterprise_digital_bank
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-0123456789abcdef}
+      SEED_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin#Secure2026}
+      ENABLE_TEST_SUPPORT: ${ENABLE_TEST_SUPPORT:-true}     # NEVER true outside test environments
+      LOGIN_RATE_LIMIT_PER_MIN: ${LOGIN_RATE_LIMIT_PER_MIN:-30}
+    depends_on: { mongo: { condition: service_healthy } }
+    ports: ["8000:8000"]
+    networks: [edb]
+
+  frontend:
+    build: { context: ., dockerfile: docker/frontend.Dockerfile }
+    depends_on: { backend: { condition: service_healthy } }
+    ports: ["8080:80"]
+    networks: [edb]
+
+  automation:
+    profiles: [qa]
+    build: { context: ., dockerfile: docker/automation.Dockerfile }
+    environment:
+      TEST_ENV: ci
+      BASE_URL: http://frontend
+      API_URL: http://frontend/api/v1
+      DB_DRIVER: mongo
+      MONGO_URL: mongodb://mongo:27017
+      NO_WEBSERVER: "1"
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin#Secure2026}
+    depends_on: { frontend: { condition: service_healthy } }
+    volumes: ["./automation/reports:/qe/reports", "./automation/artifacts:/qe/artifacts"]
+    ipc: host
+    networks: [edb]
+
+  postgres:
+    profiles: [reference]
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: edb, POSTGRES_PASSWORD: edb, POSTGRES_DB: edb }
+    volumes:
+      - ./database/postgres-reference/migrations:/docker-entrypoint-initdb.d/migrations:ro
+      - ./database/postgres-reference/stored-procedures:/docker-entrypoint-initdb.d/zz-procs:ro
+      - ./database/postgres-reference/seeds:/docker-entrypoint-initdb.d/zzz-seeds:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U edb"], interval: 5s, timeout: 5s, retries: 20 }
+    ports: ["5432:5432"]
+    networks: [edb]
+
+  k6:
+    profiles: [perf]
+    image: grafana/k6:latest
+    environment: { API_URL: http://backend:8000/api/v1 }
+    volumes: ["./performance/k6:/scripts:ro", "./performance/reports:/reports"]
+    depends_on: { backend: { condition: service_healthy } }
+    networks: [edb]
+
+networks: { edb: {} }
+volumes: { mongo-data: {} }

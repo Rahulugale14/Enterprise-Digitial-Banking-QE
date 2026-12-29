@@ -1,0 +1,14 @@
+BEGIN;
+CREATE INDEX idx_accounts_customer        ON accounts (customer_id);
+CREATE INDEX idx_tx_source                ON transactions (source_account_id, created_at DESC);
+CREATE INDEX idx_tx_dest                  ON transactions (destination_account_id, created_at DESC);
+CREATE INDEX idx_tx_customer_status       ON transactions (customer_id, status, created_at DESC);
+CREATE UNIQUE INDEX uq_tx_idempotency     ON transactions (customer_id, idempotency_key) WHERE idempotency_key IS NOT NULL;
+CREATE INDEX idx_ledger_tx                ON transaction_ledger (transaction_id);
+CREATE INDEX idx_ledger_account_time      ON transaction_ledger (account_id, created_at);
+CREATE INDEX idx_beneficiary_customer     ON beneficiaries (customer_id);
+CREATE INDEX idx_audit_action_time        ON audit_logs (action, created_at DESC);
+CREATE INDEX idx_audit_entity             ON audit_logs (entity_type, entity_id);
+CREATE INDEX idx_loans_customer           ON loans (customer_id, status);
+CREATE INDEX idx_fd_customer              ON fixed_deposits (customer_id, status);
+COMMIT;

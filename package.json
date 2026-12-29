@@ -1,0 +1,22 @@
+{
+  "name": "enterprise-digital-banking-qe",
+  "version": "1.0.0",
+  "description": "A complete, runnable banking application (FastAPI + MongoDB + React) and an enterprise-style quality-engineering framework around it (Playwright + TypeScript, k6, Docker, Jenkins, GitHub Actions). Everything is synthetic; no real money, data or credentials.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix apps/banking-frontend && npm run build --prefix apps/banking-frontend && npm ci --prefix automation && node scripts/python-project.mjs setup",
+    "test": "node scripts/python-project.mjs test",
+    "test:backend": "node scripts/python-project.mjs test",
+    "test:api": "npm --prefix automation run test:api",
+    "test:frontend": "npm --prefix apps/banking-frontend test",
+    "test:playwright": "npm --prefix automation test"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

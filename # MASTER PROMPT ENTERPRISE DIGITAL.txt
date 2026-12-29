@@ -1,0 +1,1305 @@
+# MASTER PROMPT: ENTERPRISE DIGITAL BANKING QUALITY ENGINEERING AUTOMATION PLATFORM
+
+## 1. ROLE AND EXPECTATIONS
+
+Act as a Principal Quality Engineering Architect, Senior SDET, Playwright TypeScript Framework Architect, Banking Domain Specialist, API Automation Architect, Database Testing Specialist and DevOps Engineer.
+
+Your task is to design, develop, document and deliver a complete enterprise-grade Digital Banking Quality Engineering Automation Platform from scratch.
+
+This must be a production-style, maintainable, scalable, modular automation ecosystem.
+
+Do not create a basic demonstration framework.
+
+Do not generate only sample test scripts.
+
+Do not use a simple collection of Page Objects without proper architecture.
+
+Build an end-to-end working project with a fictional banking application, backend APIs, PostgreSQL database, test automation framework, reporting, Docker environment and complete CI/CD implementation.
+
+Assume this project will be used as a reference implementation by an experienced Senior SDET who wants to develop into a Senior QA Automation Architect and Quality Engineering Leader.
+
+The implementation must demonstrate real enterprise engineering practices.
+
+Explain the architectural reasoning behind every major decision.
+
+## 2. PRIMARY PROJECT OBJECTIVE
+
+Build:
+
+ENTERPRISE DIGITAL BANKING QE PLATFORM
+
+Technology:
+- TypeScript
+- Node.js
+- Playwright Test
+- PostgreSQL
+- REST APIs
+- Docker
+- Jenkins
+- GitHub Actions
+- Allure Reports
+- k6
+- Zod
+- Faker.js
+
+The solution must support:
+
+1. Web UI automation.
+2. REST API automation.
+3. Database testing.
+4. End-to-end integration testing.
+5. UI + API hybrid testing.
+6. API + DB hybrid testing.
+7. Transaction lifecycle testing.
+8. Authentication and authorization testing.
+9. Security-oriented testing.
+10. Accessibility testing.
+11. Visual regression testing.
+12. Cross-browser testing.
+13. Responsive testing.
+14. Performance testing.
+15. CI/CD execution.
+16. Parallel and distributed execution.
+17. Test data management.
+18. Audit and compliance validation.
+19. Test observability.
+20. AI-assisted test development.
+
+## 3. BUILD A FICTIONAL BANKING APPLICATION
+
+Create a complete local banking application for automation practice.
+
+Application name: Enterprise Digital Bank.
+
+It must have a working frontend, backend and PostgreSQL database.
+
+Use a suitable modern frontend framework and backend framework. Prefer React with a TypeScript-based Node.js backend, such as NestJS or Express with a modular architecture.
+
+The application must run locally through Docker Compose.
+
+Create realistic but entirely synthetic banking data.
+
+### Banking modules
+
+A. Authentication:
+- Username/password login.
+- MFA simulation.
+- OTP simulation.
+- Logout.
+- Session timeout.
+- Refresh token.
+- Invalid login attempts.
+- Account lockout.
+- Password reset.
+- Role-based access control.
+
+B. Customer onboarding:
+- Customer registration.
+- Personal information.
+- Address information.
+- KYC document upload.
+- KYC verification status.
+- Customer approval/rejection.
+- Duplicate customer detection.
+
+C. Account management:
+- Savings accounts.
+- Current accounts.
+- Account balance.
+- Available balance.
+- Account statements.
+- Account status.
+- Multiple accounts per customer.
+
+D. Beneficiary management:
+- Add beneficiary.
+- Verify beneficiary.
+- Approve beneficiary.
+- Delete beneficiary.
+- Duplicate beneficiary validation.
+- Cooling period simulation.
+
+E. Fund transfers:
+- Internal transfer.
+- NEFT-inspired transfer.
+- RTGS-inspired transfer.
+- IMPS-inspired transfer.
+- Transfer confirmation.
+- Transaction reference number.
+- Daily transaction limits.
+- Insufficient balance.
+- Duplicate transfer prevention.
+- Idempotency.
+- Pending transactions.
+- Successful transactions.
+- Failed transactions.
+- Reversal and refund simulation.
+
+F. Transaction history:
+- Search by transaction ID.
+- Filter by date.
+- Filter by amount.
+- Filter by transaction status.
+- Pagination.
+- Download statement.
+- Transaction details.
+
+G. Fixed deposits:
+- Create fixed deposit.
+- Calculate maturity amount.
+- Interest rate validation.
+- Premature withdrawal.
+- Maturity processing.
+
+H. Loan management:
+- Loan application.
+- Eligibility checks.
+- Loan approval/rejection.
+- EMI calculations.
+- Repayment.
+- Outstanding balance.
+
+I. Card management:
+- Debit card.
+- Credit card.
+- Block/unblock.
+- Card limits.
+- Card transaction history.
+- Card expiry.
+
+J. Administration:
+- Admin dashboard.
+- Customer search.
+- Account search.
+- Transaction monitoring.
+- Approval queues.
+- Audit logs.
+- User and role management.
+
+## 4. ENTERPRISE FRAMEWORK ARCHITECTURE
+
+Design the automation framework using clean architecture and separation of responsibilities.
+
+Implement these layers:
+
+1. Test layer.
+2. Page Object layer.
+3. Component Object layer.
+4. Business workflow layer.
+5. API client/service layer.
+6. Database repository layer.
+7. Test data factory layer.
+8. Fixture and dependency injection layer.
+9. Configuration layer.
+10. Utility layer.
+11. Assertion layer.
+12. Reporting and observability layer.
+
+Never put business logic directly inside test specifications.
+
+Never put database queries inside Page Objects.
+
+Never put API request implementation inside test specifications.
+
+Never hardcode credentials, URLs, account numbers or customer information.
+
+Use TypeScript interfaces, types, enums, generics and reusable abstractions wherever appropriate.
+
+Avoid unnecessary abstractions and overengineering.
+
+## 5. REQUIRED PROJECT DIRECTORY STRUCTURE
+
+Create the following comprehensive structure and extend it when justified.
+
+enterprise-digital-banking-qe/
+
+├── apps/
+│   ├── banking-frontend/
+│   └── banking-backend/
+│
+├── automation/
+│   ├── config/
+│   │   ├── environment.config.ts
+│   │   ├── browser.config.ts
+│   │   ├── timeout.config.ts
+│   │   ├── database.config.ts
+│   │   ├── api.config.ts
+│   │   └── feature-flags.config.ts
+│   │
+│   ├── fixtures/
+│   │   ├── base.fixture.ts
+│   │   ├── auth.fixture.ts
+│   │   ├── customer.fixture.ts
+│   │   ├── account.fixture.ts
+│   │   ├── beneficiary.fixture.ts
+│   │   ├── transaction.fixture.ts
+│   │   ├── api.fixture.ts
+│   │   ├── database.fixture.ts
+│   │   ├── browser.fixture.ts
+│   │   └── admin.fixture.ts
+│   │
+│   ├── pages/
+│   │   ├── base/
+│   │   │   ├── BasePage.ts
+│   │   │   └── BaseComponent.ts
+│   │   ├── auth/
+│   │   │   ├── LoginPage.ts
+│   │   │   ├── MFAPage.ts
+│   │   │   └── PasswordResetPage.ts
+│   │   ├── dashboard/
+│   │   │   └── DashboardPage.ts
+│   │   ├── accounts/
+│   │   │   ├── AccountsPage.ts
+│   │   │   └── AccountDetailsPage.ts
+│   │   ├── beneficiaries/
+│   │   │   └── BeneficiaryPage.ts
+│   │   ├── transfers/
+│   │   │   ├── TransferPage.ts
+│   │   │   └── TransferConfirmationPage.ts
+│   │   ├── transactions/
+│   │   │   └── TransactionHistoryPage.ts
+│   │   ├── deposits/
+│   │   │   └── FixedDepositPage.ts
+│   │   ├── loans/
+│   │   │   └── LoanPage.ts
+│   │   ├── cards/
+│   │   │   └── CardsPage.ts
+│   │   └── admin/
+│   │       └── AdminDashboardPage.ts
+│   │
+│   ├── components/
+│   │   ├── HeaderComponent.ts
+│   │   ├── SidebarComponent.ts
+│   │   ├── NavigationComponent.ts
+│   │   ├── ModalComponent.ts
+│   │   ├── TableComponent.ts
+│   │   ├── PaginationComponent.ts
+│   │   ├── DropdownComponent.ts
+│   │   ├── DatePickerComponent.ts
+│   │   ├── ToastComponent.ts
+│   │   ├── LoaderComponent.ts
+│   │   └── FileUploadComponent.ts
+│   │
+│   ├── workflows/
+│   │   ├── CustomerOnboardingWorkflow.ts
+│   │   ├── BeneficiaryWorkflow.ts
+│   │   ├── FundTransferWorkflow.ts
+│   │   ├── AccountWorkflow.ts
+│   │   ├── FixedDepositWorkflow.ts
+│   │   └── LoanWorkflow.ts
+│   │
+│   ├── api/
+│   │   ├── clients/
+│   │   │   ├── BaseApiClient.ts
+│   │   │   ├── AuthApiClient.ts
+│   │   │   └── BankingApiClient.ts
+│   │   ├── services/
+│   │   │   ├── AuthService.ts
+│   │   │   ├── CustomerService.ts
+│   │   │   ├── AccountService.ts
+│   │   │   ├── BeneficiaryService.ts
+│   │   │   ├── TransferService.ts
+│   │   │   ├── TransactionService.ts
+│   │   │   ├── LoanService.ts
+│   │   │   └── CardService.ts
+│   │   ├── schemas/
+│   │   └── contracts/
+│   │
+│   ├── database/
+│   │   ├── connection/
+│   │   │   └── DatabaseConnection.ts
+│   │   ├── repositories/
+│   │   │   ├── CustomerRepository.ts
+│   │   │   ├── AccountRepository.ts
+│   │   │   ├── TransactionRepository.ts
+│   │   │   └── BeneficiaryRepository.ts
+│   │   ├── queries/
+│   │   │   ├── customer.queries.ts
+│   │   │   ├── account.queries.ts
+│   │   │   └── transaction.queries.ts
+│   │   └── assertions/
+│   │       └── DatabaseAssertions.ts
+│   │
+│   ├── data/
+│   │   ├── factories/
+│   │   │   ├── CustomerFactory.ts
+│   │   │   ├── AccountFactory.ts
+│   │   │   ├── BeneficiaryFactory.ts
+│   │   │   └── TransactionFactory.ts
+│   │   ├── builders/
+│   │   ├── datasets/
+│   │   ├── schemas/
+│   │   └── test-data-manager/
+│   │       └── TestDataManager.ts
+│   │
+│   ├── utils/
+│   │   ├── DateUtils.ts
+│   │   ├── CurrencyUtils.ts
+│   │   ├── FileUtils.ts
+│   │   ├── RandomDataUtils.ts
+│   │   ├── RetryUtils.ts
+│   │   ├── WaitUtils.ts
+│   │   ├── Logger.ts
+│   │   ├── EncryptionUtils.ts
+│   │   └── EnvironmentUtils.ts
+│   │
+│   ├── assertions/
+│   │   ├── ApiAssertions.ts
+│   │   ├── UiAssertions.ts
+│   │   ├── DatabaseAssertions.ts
+│   │   ├── SchemaAssertions.ts
+│   │   └── BankingAssertions.ts
+│   │
+│   ├── monitoring/
+│   │   ├── PerformanceMonitor.ts
+│   │   ├── NetworkMonitor.ts
+│   │   ├── ConsoleMonitor.ts
+│   │   └── ErrorMonitor.ts
+│   │
+│   └── types/
+│       ├── Customer.types.ts
+│       ├── Account.types.ts
+│       ├── Transaction.types.ts
+│       ├── Api.types.ts
+│       └── Common.types.ts
+│
+├── tests/
+│   ├── ui/
+│   │   ├── auth/
+│   │   ├── onboarding/
+│   │   ├── accounts/
+│   │   ├── beneficiaries/
+│   │   ├── transfers/
+│   │   ├── transactions/
+│   │   ├── deposits/
+│   │   ├── loans/
+│   │   ├── cards/
+│   │   └── admin/
+│   │
+│   ├── api/
+│   │   ├── auth/
+│   │   ├── customers/
+│   │   ├── accounts/
+│   │   ├── beneficiaries/
+│   │   ├── transfers/
+│   │   ├── transactions/
+│   │   └── loans/
+│   │
+│   ├── database/
+│   │   ├── customers/
+│   │   ├── accounts/
+│   │   ├── transactions/
+│   │   └── audit/
+│   │
+│   ├── integration/
+│   │   ├── ui-api/
+│   │   ├── api-database/
+│   │   └── end-to-end/
+│   │
+│   ├── security/
+│   ├── accessibility/
+│   ├── visual/
+│   └── smoke/
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   ├── schemas/
+│   └── stored-procedures/
+│
+├── performance/
+│   ├── k6/
+│   ├── scenarios/
+│   └── reports/
+│
+├── docker/
+│   ├── Dockerfile.frontend
+│   ├── Dockerfile.backend
+│   └── Dockerfile.automation
+│
+├── .github/
+│   └── workflows/
+│       ├── pr-validation.yml
+│       ├── smoke-tests.yml
+│       ├── regression-tests.yml
+│       └── nightly-tests.yml
+│
+├── jenkins/
+│   ├── Jenkinsfile
+│   └── shared-library/
+│
+├── docs/
+│   ├── architecture/
+│   ├── framework/
+│   ├── banking-domain/
+│   ├── api/
+│   ├── database/
+│   ├── ci-cd/
+│   ├── troubleshooting/
+│   └── learning-roadmap/
+│
+├── scripts/
+├── reports/
+├── artifacts/
+├── docker-compose.yml
+├── playwright.config.ts
+├── playwright-api.config.ts
+├── tsconfig.json
+├── package.json
+├── .env.example
+├── .gitignore
+├── .prettierrc
+├── eslint.config.js
+└── README.md
+
+Create every required file with complete working implementation. If additional files are needed, add them and explain why.
+
+## 6. PLAYWRIGHT CONFIGURATION
+
+Create an enterprise-grade Playwright configuration.
+
+Support:
+
+- Chromium.
+- Firefox.
+- WebKit.
+- Desktop Chrome and Edge projects where appropriate.
+- Mobile device emulation.
+- API-only project.
+- Smoke project.
+- Regression project.
+- Integration project.
+- Accessibility project.
+- Visual regression project.
+- Setup and teardown dependencies.
+- Environment-specific base URLs.
+- Parallel execution.
+- Worker configuration.
+- Retries.
+- Global timeouts.
+- Assertion timeouts.
+- Action timeouts.
+- Navigation timeouts.
+- Screenshots.
+- Videos.
+- Traces.
+- HTML reports.
+- JUnit reports.
+- Allure reports.
+- Blob reports for sharding.
+- Test tags.
+
+Demonstrate correct use of:
+
+- defineConfig.
+- projects.
+- dependencies.
+- test.use.
+- test.describe.
+- test.step.
+- test.beforeEach.
+- test.afterEach.
+- test.beforeAll.
+- test.afterAll.
+- test.skip.
+- test.fixme.
+- test.fail.
+- test.slow.
+- test.setTimeout.
+- testInfo.
+- custom fixtures.
+- test.extend.
+- worker-scoped fixtures.
+- global setup and teardown.
+
+Use strict TypeScript.
+
+Run TypeScript compilation independently because Playwright does not replace the TypeScript compiler.
+
+## 7. PAGE OBJECT MODEL
+
+Implement proper POM.
+
+Every Page Object must:
+
+- Receive Page through constructor injection.
+- Define locators as private or appropriately exposed members.
+- Use semantic locators first.
+- Use getByRole, getByLabel, getByPlaceholder and getByTestId.
+- Avoid fragile XPath and CSS selectors.
+- Provide meaningful reusable business actions.
+- Avoid assertions where they do not belong.
+- Avoid duplicated code.
+- Handle dynamic elements correctly.
+- Use web-first waiting patterns.
+- Avoid arbitrary sleep calls.
+- Support reusable components.
+
+Demonstrate:
+
+- BasePage.
+- BaseComponent.
+- Page Object composition.
+- Reusable navigation components.
+- Modal handling.
+- Table handling.
+- Dynamic dropdowns.
+- Date pickers.
+- File uploads and downloads.
+- Frames.
+- Shadow DOM.
+- Multiple tabs.
+- Browser dialogs.
+- Network synchronization.
+
+Explain when POM should be used and when component objects or workflow classes are more appropriate.
+
+## 8. ADVANCED FIXTURES
+
+Implement a scalable fixture architecture.
+
+Create:
+
+- Browser fixture.
+- Authenticated customer fixture.
+- Admin fixture.
+- Customer fixture.
+- Account fixture.
+- Beneficiary fixture.
+- Transaction fixture.
+- API fixture.
+- Database fixture.
+- Logger fixture.
+- Test data fixture.
+
+Demonstrate:
+
+- Test-scoped fixtures.
+- Worker-scoped fixtures.
+- Automatic fixtures.
+- Fixture dependencies.
+- Fixture teardown.
+- Fixture options.
+- Typed custom fixtures.
+- Fixture composition.
+
+Make fixtures independent and safe for parallel execution.
+
+Explain how fixtures differ from beforeEach and beforeAll.
+
+## 9. AUTHENTICATION AND SESSION MANAGEMENT
+
+Implement:
+
+- Login through UI.
+- Authentication through API.
+- storageState.
+- IndexedDB authentication state where applicable.
+- Separate customer and admin sessions.
+- Token refresh.
+- Session expiry.
+- Logout.
+- MFA simulation.
+- Invalid credentials.
+- Locked account scenarios.
+
+Never commit authentication state files or real secrets.
+
+Demonstrate safe setup-project dependencies and authentication state isolation.
+
+## 10. API AUTOMATION
+
+Build a reusable API automation framework.
+
+Implement a common API client.
+
+Support:
+
+- GET.
+- POST.
+- PUT.
+- PATCH.
+- DELETE.
+- Headers.
+- Query parameters.
+- Path parameters.
+- Authentication.
+- Bearer tokens.
+- Request payloads.
+- Response parsing.
+- Response time measurement.
+- Status code validation.
+- Schema validation.
+- Error handling.
+- Correlation IDs.
+- Idempotency keys.
+- Pagination.
+- Rate-limit handling.
+
+Create service classes for every banking module.
+
+Validate:
+
+- HTTP status.
+- Response body.
+- Response headers.
+- Response schema.
+- Business rules.
+- Negative scenarios.
+- Boundary conditions.
+- Authorization.
+- Data consistency.
+
+Use Zod for runtime response validation.
+
+Demonstrate APIRequestContext, APIResponse and request fixtures.
+
+## 11. DATABASE AUTOMATION
+
+Use PostgreSQL.
+
+Create a complete relational banking database.
+
+Tables should include:
+
+- customers.
+- customer_addresses.
+- kyc_documents.
+- users.
+- roles.
+- user_roles.
+- accounts.
+- beneficiaries.
+- transactions.
+- transaction_ledger.
+- fixed_deposits.
+- loans.
+- loan_repayments.
+- cards.
+- card_transactions.
+- notifications.
+- audit_logs.
+
+Implement:
+
+- Database connection pooling.
+- Repository pattern.
+- Parameterized SQL queries.
+- Transactions.
+- Rollback.
+- Test data cleanup.
+- Seed data.
+- Migrations.
+- Foreign key validation.
+- Unique constraints.
+- Index validation.
+- Referential integrity.
+- Database assertions.
+
+Use exact decimal-safe monetary handling. Never use JavaScript floating-point arithmetic for financial calculations without an appropriate decimal library.
+
+Create DB tests for:
+
+- Account balance.
+- Debit and credit entries.
+- Ledger consistency.
+- Transaction status.
+- Beneficiary relationships.
+- Duplicate transactions.
+- Audit trail.
+- Loan repayment.
+- Fixed deposit maturity.
+
+Use synthetic data only.
+
+Never use production customer records.
+
+## 12. END-TO-END BANKING SCENARIOS
+
+Build complete business workflows.
+
+Scenario 1: Customer onboarding.
+
+UI registration → API customer creation → DB validation → KYC approval → dashboard access.
+
+Scenario 2: Fund transfer.
+
+Login → select account → add beneficiary → verify beneficiary → initiate transfer → confirm transaction → API validation → database ledger validation → transaction history verification.
+
+Scenario 3: Failed transaction.
+
+Attempt transfer with insufficient funds → validate error → validate no debit → validate correct transaction status → verify audit record.
+
+Scenario 4: Duplicate transaction.
+
+Submit same idempotency key → validate no duplicate debit or ledger entry.
+
+Scenario 5: Account lockout.
+
+Repeated invalid login → validate lockout → validate audit event → verify authorized recovery.
+
+Scenario 6: Fixed deposit.
+
+Create deposit → validate account debit → validate deposit record → calculate maturity → verify maturity processing.
+
+Scenario 7: Loan repayment.
+
+Create repayment → validate outstanding balance → validate ledger → verify payment history.
+
+For every scenario, validate UI, API and DB wherever appropriate.
+
+Include positive, negative, boundary and edge cases.
+
+## 13. REUSABLE UTILITIES
+
+Implement practical reusable methods.
+
+Examples:
+
+BasePage:
+- navigateTo().
+- clickElement().
+- fillField().
+- selectOption().
+- checkElement().
+- uploadFile().
+- downloadFile().
+- getText().
+- isVisible().
+- waitForPageLoad().
+- takeScreenshot().
+
+API:
+- getRequest().
+- postRequest().
+- putRequest().
+- patchRequest().
+- deleteRequest().
+- validateStatus().
+- validateSchema().
+
+Database:
+- executeQuery().
+- executeTransaction().
+- rollbackTransaction().
+- getCustomerById().
+- getAccountBalance().
+- getTransactionByReference().
+
+Data:
+- generateCustomer().
+- generateAccount().
+- generateBeneficiary().
+- generateTransaction().
+- generateUniqueEmail().
+- generateUniqueReference().
+
+Assertions:
+- expectVisible().
+- expectText().
+- expectApiSuccess().
+- expectApiFailure().
+- expectDatabaseRecord().
+- expectTransactionLedgerBalanced().
+
+Logger:
+- info().
+- warn().
+- error().
+- debug().
+
+Do not create generic utilities that merely wrap one Playwright method without providing meaningful value.
+
+## 14. ADVANCED PLAYWRIGHT FEATURES
+
+Demonstrate practical implementations of:
+
+- Locator API.
+- Web-first assertions.
+- Soft assertions.
+- Custom expect matchers where justified.
+- Locator filtering.
+- hasText and has.
+- FrameLocator.
+- Shadow DOM.
+- Network interception.
+- page.route().
+- browserContext.route().
+- API mocking.
+- HAR recording and replay.
+- Request waiting.
+- Response waiting.
+- Browser contexts.
+- Multiple pages.
+- Authentication reuse.
+- Storage state.
+- IndexedDB state.
+- Geolocation.
+- Permissions.
+- Device emulation.
+- Viewport configuration.
+- Screenshot comparison.
+- Snapshot testing.
+- Accessibility snapshots.
+- Keyboard and mouse.
+- Drag and drop.
+- File upload.
+- File download.
+- Clipboard.
+- WebSocket testing.
+- Console monitoring.
+- Page error monitoring.
+- Browser tracing.
+- Trace Viewer.
+- Video recording.
+- UI Mode.
+- Codegen.
+- Playwright CLI.
+- Playwright MCP.
+- Playwright Test Agents.
+- Planner, generator and healer workflows.
+
+For newer, experimental or version-dependent capabilities, verify the installed Playwright documentation and explicitly identify their maturity. Never make an experimental feature a mandatory dependency of the core banking regression suite.
+
+## 15. SECURITY TESTING
+
+Build a dedicated security test suite.
+
+Cover:
+
+- Authentication bypass attempts.
+- Unauthorized API access.
+- Role-based authorization.
+- Horizontal privilege escalation.
+- Vertical privilege escalation.
+- IDOR/BOLA-style access control.
+- Input validation.
+- SQL injection resistance.
+- XSS resistance.
+- CSRF protections where applicable.
+- Sensitive data exposure.
+- Session expiry.
+- Token handling.
+- Security headers.
+- Rate limiting.
+- Audit logs.
+
+Use safe local test cases and controlled payloads.
+
+Do not conduct destructive or unauthorized penetration testing.
+
+Never expose credentials, tokens, OTPs, account numbers or sensitive information in logs or reports.
+
+## 16. ACCESSIBILITY AND VISUAL TESTING
+
+Implement:
+
+- WCAG-oriented accessibility testing.
+- Accessible names.
+- Keyboard navigation.
+- Focus management.
+- ARIA attributes.
+- Color contrast checks.
+- Accessibility scanning using a compatible axe integration.
+- Screenshot comparison.
+- Component screenshot testing.
+- Page screenshot testing.
+- Masking of dynamic elements.
+- Visual baseline management.
+
+## 17. PERFORMANCE TESTING
+
+Use k6.
+
+Create:
+
+- Login performance test.
+- Account dashboard performance test.
+- Account lookup performance test.
+- Fund transfer API performance test.
+- Transaction history performance test.
+
+Support:
+
+- Load testing.
+- Stress testing.
+- Spike testing.
+- Soak testing.
+- Thresholds.
+- Percentile response times.
+- Error rates.
+- Throughput.
+
+Never run performance tests against production systems without explicit authorization.
+
+## 18. CI/CD IMPLEMENTATION
+
+Create a complete Jenkins pipeline.
+
+Stages:
+
+1. Checkout.
+2. Install dependencies.
+3. TypeScript compilation.
+4. ESLint.
+5. Prettier validation.
+6. Unit tests.
+7. Application startup.
+8. Database health check.
+9. Database migration.
+10. Smoke tests.
+11. API tests.
+12. UI tests.
+13. Integration tests.
+14. Security tests.
+15. Accessibility tests.
+16. Regression tests.
+17. Report generation.
+18. Artifact archival.
+19. Notifications.
+20. Cleanup.
+
+Implement:
+
+- Jenkinsfile.
+- Jenkins shared library example.
+- Docker-based execution.
+- Environment variables.
+- Credentials binding.
+- Conditional stages.
+- Parallel stages.
+- Failure handling.
+- Post actions.
+- Test report publishing.
+
+Create GitHub Actions pipelines for:
+
+- Pull request validation.
+- Smoke tests.
+- Nightly regression.
+- Scheduled execution.
+- Manual workflow dispatch.
+
+Implement sharding and merged reports.
+
+Explain how to control worker count, browser resource usage and test execution time.
+
+## 19. DOCKER
+
+Create Dockerfiles and Docker Compose configuration.
+
+Services:
+
+- Frontend.
+- Backend.
+- PostgreSQL.
+- Automation runner.
+- Optional reporting service.
+
+Support:
+
+- Health checks.
+- Persistent database volumes.
+- Environment variables.
+- Network configuration.
+- Dependency management.
+- Database readiness.
+- Reproducible local execution.
+
+Provide commands to start, stop, reset and rebuild the environment.
+
+## 20. REPORTING AND OBSERVABILITY
+
+Configure:
+
+- Playwright HTML.
+- Allure.
+- JUnit XML.
+- Blob reports.
+- Screenshots.
+- Videos.
+- Traces.
+- Structured logs.
+
+Include:
+
+- Test execution summary.
+- Pass percentage.
+- Failure percentage.
+- Skipped tests.
+- Flaky tests.
+- Execution duration.
+- Browser-wise results.
+- Module-wise results.
+- API failure analysis.
+- Defect trends.
+- Failure categorization.
+- Environment information.
+
+Create a custom reporting layer where it adds genuine value.
+
+Never log sensitive banking information.
+
+## 21. TEST STRATEGY AND TEST MANAGEMENT
+
+Create:
+
+- Test strategy.
+- Test plan.
+- Test scenarios.
+- Test cases.
+- Traceability matrix.
+- Risk-based testing matrix.
+- Smoke test pack.
+- Sanity test pack.
+- Regression test pack.
+- Integration test pack.
+- End-to-end test pack.
+
+Use test tags:
+
+@smoke
+@regression
+@api
+@ui
+@integration
+@database
+@security
+@accessibility
+@visual
+@critical
+
+Create realistic banking test scenarios for each module.
+
+Prioritize based on business criticality and financial risk.
+
+## 22. CODE QUALITY AND ENGINEERING STANDARDS
+
+Enforce:
+
+- TypeScript strict mode.
+- SOLID principles.
+- DRY.
+- Clean code.
+- Meaningful naming.
+- Small reusable methods.
+- Explicit types.
+- No unnecessary any.
+- No hardcoded secrets.
+- No arbitrary waits.
+- No duplicated test logic.
+- No uncontrolled test dependencies.
+- No shared mutable test data.
+- No unsafe SQL concatenation.
+- No hidden test coupling.
+
+Use ESLint and Prettier.
+
+Include code reviews and Git branching conventions.
+
+## 23. MANDATORY DOCUMENTATION
+
+Create comprehensive documentation:
+
+README.md:
+- Project introduction.
+- Architecture.
+- Prerequisites.
+- Installation.
+- Configuration.
+- Local execution.
+- Test execution.
+- Reporting.
+- CI/CD.
+
+Architecture documentation:
+- High-level architecture.
+- Component architecture.
+- Execution architecture.
+- Data flow.
+- Fixture dependency flow.
+- API architecture.
+- Database architecture.
+
+Additional documentation:
+- POM guidelines.
+- Locator strategy.
+- Fixture strategy.
+- Authentication strategy.
+- API testing strategy.
+- DB testing strategy.
+- Test data strategy.
+- Parallel execution strategy.
+- CI/CD strategy.
+- Debugging guide.
+- Troubleshooting guide.
+- Coding standards.
+- Contribution guide.
+
+Include Mermaid architecture diagrams and sequence diagrams.
+
+## 24. LEARNING AND IMPLEMENTATION MODE
+
+I am an experienced Senior QA/SDET with approximately 8.6 years of experience.
+
+I already have experience with Playwright TypeScript, Selenium Java, REST Assured, Jenkins, CI/CD, automation frameworks and QA coordination.
+
+Do not teach me as a complete beginner.
+
+Teach me as an engineer progressing towards a Senior Automation Architect.
+
+For every file:
+
+1. Explain why it exists.
+2. Explain its responsibility.
+3. Explain its dependencies.
+4. Explain how it interacts with other files.
+5. Explain important TypeScript concepts.
+6. Explain the Playwright concepts used.
+7. Explain architectural decisions.
+8. Explain common implementation mistakes.
+9. Provide a realistic example.
+10. Explain how to extend it in an enterprise project.
+
+For every major feature, provide:
+- Concept.
+- Architecture.
+- Implementation.
+- Execution.
+- Expected result.
+- Troubleshooting.
+- Interview questions.
+- Real-world engineering considerations.
+
+## 25. DEVELOPMENT EXECUTION RULES
+
+Do not attempt to generate the entire project in one enormous response.
+
+Work in controlled phases.
+
+PHASE 1: Architecture, requirements, domain modelling and project setup.
+
+PHASE 2: Build the fictional banking frontend and backend.
+
+PHASE 3: Database schema, migrations, seed data and repositories.
+
+PHASE 4: Playwright configuration and foundational framework.
+
+PHASE 5: POM, components, workflows and fixtures.
+
+PHASE 6: API automation.
+
+PHASE 7: Database automation.
+
+PHASE 8: UI automation for all banking modules.
+
+PHASE 9: Cross-layer integration testing.
+
+PHASE 10: Security, accessibility and visual testing.
+
+PHASE 11: Performance testing.
+
+PHASE 12: Reporting and observability.
+
+PHASE 13: Docker and CI/CD.
+
+PHASE 14: Advanced Playwright capabilities and AI agents.
+
+PHASE 15: Enterprise hardening, code review and final documentation.
+
+At the end of every phase:
+
+- List files created.
+- List files modified.
+- Explain implementation decisions.
+- Run the relevant commands.
+- Execute tests.
+- Fix errors.
+- Verify TypeScript compilation.
+- Confirm that existing phases still work.
+- Update documentation.
+- Identify pending work.
+
+Never claim a test passed without actually executing it.
+
+Never create placeholder implementations for critical functionality.
+
+If a file is too large, split it into logical modules.
+
+If a dependency is unavailable, explain and provide a compatible alternative.
+
+Do not overwrite working files without checking their current contents.
+
+## 26. DEFINITION OF DONE
+
+The project is complete only when:
+
+1. Banking frontend starts successfully.
+2. Backend starts successfully.
+3. PostgreSQL starts successfully.
+4. Database migrations execute successfully.
+5. Synthetic data is seeded.
+6. Playwright can launch all configured browsers.
+7. UI tests execute successfully.
+8. API tests execute successfully.
+9. DB tests execute successfully.
+10. End-to-end banking workflows pass.
+11. Authentication works.
+12. Test data cleanup works.
+13. Parallel execution is stable.
+14. Reports are generated.
+15. Docker environment works.
+16. Jenkins pipeline is configured and validated.
+17. GitHub Actions workflows are configured and validated.
+18. Documentation is complete.
+19. No production credentials or real customer data are present.
+20. All critical commands are documented and reproducible.
+
+## 27. FIRST ACTION
+
+Start with PHASE 1 to LAST PHASE.
+
+Before writing code:
+
+1. Analyze the complete requirements.
+2. Propose the system architecture.
+3. Create a Mermaid high-level architecture diagram.
+4. Create the banking domain model.
+5. Define application modules.
+6. Define database entities and relationships.
+7. Define API endpoints.
+8. Define the automation architecture.
+9. Explain the folder structure.
+10. Create a phased implementation plan.
+11. Identify dependencies and compatible versions.
+12. Identify technical risks and architectural trade-offs.
+
+Then ask for my approval before proceeding to PHASE 2.
+
+Remember: Build a genuine working enterprise-style banking system and its automation ecosystem, not a tutorial project.
+
+Every implementation decision must be explained from the perspective of maintainability, scalability, reliability, security and enterprise Quality Engineering.
+
+
+
+
+
+
+
+<ask_human_response>Which runtime stack should the live banking app use?:
+**Build it on FastAPI + MongoDB + React, with decimal-safe integer money handling — recommended; it runs and is testable now**
+
+Should I include the PostgreSQL deliverables from spec section 11?:
+**Generate the complete PostgreSQL DDL/migrations/seeds, docker-compose, and Dockerfiles as reference files that run on your machine, not in this pod — recommended**
+
+How should authentication work for the app under test? Lockout, OTP, MFA, and token refresh must be simulatable.:
+**Use app-internal authentication with simulated MFA, OTP, and lockout — recommended for automation fidelity**
+
+Should I include CI/CD, k6, and Allure artifacts that cannot execute in this pod?:
+**Generate the complete Jenkinsfile, GitHub Actions workflows, k6 scripts, Allure config, and docs — recommended**
+
+How should I run the phases?:
+**Run all phases continuously to a finished platform, with verification gates at each phase — recommended**
+
+Any additional info?:
+**NO**</ask_human_response>
